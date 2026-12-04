@@ -9,7 +9,7 @@ import java.util.Set;
 public class SecurityHelper {
 
     private static final Set<String> ALLOWED_EMAILS = Set.of(
-        "bj.maclean@gmail.com",
+        "yasiralmuhib@gmail.com",
         "developer@gmail.com"
     );
 

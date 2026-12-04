@@ -1,0 +1,36 @@
+type Task {
+  id: Int
+  taskName: String
+  description: String
+  dueDate: String
+  estimatedTime: Int
+  status: String
+  notes: String
+  category: String
+  priority: String
+  priorityScore: Int
+}
+
+input TaskInput {
+  taskName: String!
+  description: String!
+  dueDate: String!
+  estimatedTime: Int!
+  status: String!
+  notes: String
+  category: String!
+  priority: String!
+}
+
+type Query {
+  tasks: [Task!]!
+  taskById(id: Int!): Task
+  findByCategory(category: String!): [Task!]!
+  findByPriority(priority: String!): [Task!]!
+}
+
+type Mutation {
+  createTask(input: TaskInput!): Task!
+  updateTask(id: Int!, input: TaskInput!): Task!
+  deleteTask(id: Int!): Boolean!
+}
