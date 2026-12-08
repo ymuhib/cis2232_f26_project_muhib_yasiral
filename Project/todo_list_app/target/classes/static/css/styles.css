@@ -1,7 +1,6 @@
-html{
+html {
     overflow: auto !important;
-    min-width:246px;
-
+    min-width: 246px;
 }
 
 :root {
@@ -13,20 +12,21 @@ html{
     --main-color-dark: #1565C0;
     --main-color-text: #ffffff;
     --main-color-bright: #90CAF9;
-
 }
 
 /*input:not(.hidden){
     display:inline-block;
     float:right
 }*/
-.cd{
-    color:#F00!important;
-/*    font-weight:bold;*/
-/*    margin-bottom:-48px*/
+
+.cd {
+    color: #F00 !important;
+    /*    font-weight:bold;*/
+    /*    margin-bottom:-48px*/
 }
-label{
-    margin-right:8px
+
+label {
+    margin-right: 8px
 }
 
 /*Make body height 100% so that footer stays at the bottom and position relative to the footer*/
@@ -37,33 +37,42 @@ body {
     background: var(--main-color-light);
 }
 
-th,tr,td{
-    text-align:left;
-}
-td{
-    padding:0!important
-}
-tr th{
-    line-height:1;
-    padding-bottom:8px
-}
-tr:nth-child(even){
-    background-color: #FFF
-}
-.a{
-    padding:0 32px 0 0
-}
-h2{
-    /*    margin-bottom:-10px!important*/
-}
-table{
-    padding:0!important;
-    display:inline-block!important
+th, tr, td {
+    text-align: left;
 }
 
-.logo{
+/*Exclude Flight Tracker tables from default padding*/
+table:not(.flight-table) td {
+    padding: 0 !important;
+}
+
+tr th {
+    line-height: 1;
+    padding-bottom: 8px
+}
+
+tr:nth-child(even) {
+    background-color: #FFF
+}
+
+.a {
+    padding: 0 32px 0 0
+}
+
+h2 {
+    /*    margin-bottom:-10px!important*/
+}
+
+/*Exclude Flight Tracker tables from inline-block styling*/
+table:not(.flight-table) {
+    padding: 0 !important;
+    display: inline-block !important;
+}
+
+.logo {
     height: 40px
 }
+
 .no-link {
     color: inherit
 }
@@ -115,180 +124,189 @@ table{
     color: var(--main-color-text);
     bottom: 0;
     /*    position:absolute;*/
-    width:100%
+    width: 100%
 }
 
 .vert-align {
     display: flex;
     align-items: center
 }
-.centered{
+
+.centered {
     margin: 0 auto
 }
 
 /*drop down link*/
-.ddl{
-    margin:0 8px 0 8px;
-    font-size:28px
+.ddl {
+    margin: 0 8px 0 8px;
+    font-size: 28px
 }
 
 /*.centered is a lie.*/
-.centered2{
-    text-align:center
+.centered2 {
+    text-align: center
 }
 
 /*reason why this ain't up there is because i want him to see it
 TODO: change to html instead of using root.*/
+
 /*:root{
     background-color:var(--main-color-light);
 }*/
 
 /*blue on blisque is ugly.*/
-.navbar-link:not(.is-arrowless)::after{
-    border-color:var(--main-color-primary) !important;
+.navbar-link:not(.is-arrowless)::after {
+    border-color: var(--main-color-primary) !important;
 }
 
 /*better constrast, otherwise you can't see anything on a bad monitor.'*/
-.navbar-link,.navbar-link:focus,.navbar-bgn{
+.navbar-link, .navbar-link:focus, .navbar-bgn {
     color: var(--main-color-text) !important
 }
 
-.title{
+.title {
     color: var(--main-color-bright) !important
 }
 
-.accent{
+.accent {
     color: var(--main-color-bright) !important;
 }
 
-.accent-background{
+.accent-background {
     background-color: var(--main-color-dark) !important;
 }
 
-.error{
+.error {
     color: red !important
 }
-.success{
+
+.success {
     color: green !important
 }
 
-
 /*better constrast, otherwise you can't see anything on a bad monitor.'*/
-body,p,strong,th{
+body, p, strong, th {
     color: #000 !important
 }
 
-
 /*overriding the hover*/
-.navbar-link:hover{
+.navbar-link:hover {
     /*    background-color: #fff !important*/
     /*    background-color: var(--main-color-primary) !important;*/
-    color: var(--main-color-dark)!important;
+    color: var(--main-color-dark) !important;
 }
 
-.navbar-link:active{
+.navbar-link:active {
     /*    background-color: #fff !important*/
     /*    background-color: var(--main-color-primary) !important;*/
-    color: var(--main-color-dark)!important;
+    color: var(--main-color-dark) !important;
 }
 
-.navbar-item:hover{
+.navbar-item:hover {
     /*    background-color: var(--main-color-primary) !important;*/
 }
 
 /*overriding the hover*/
-.navbar-item:visited{
+.navbar-item:visited {
     color: var(--main-color-text) !important;
     /*    background-color: var(--main-color-primary);*/
 }
 
-
 /*fixes weird issue with the index button.*/
-.navbar-bgn{
-    padding:1rem 1rem
+.navbar-bgn {
+    padding: 1rem 1rem
 }
 
-.navbar-bgn:focus{
+.navbar-bgn:focus {
     /*    background-color:var(--main-color-light);*/
 }
 
-.navbar-bgn:hover{
+.navbar-bgn:hover {
     /*    background-color:var(--main-color-light);*/
 }
 
 /*this gives me a headache*/
-@media (max-width:1023px){
-    .navbar-bgn{
-        padding:1rem .75rem !important
+@media (max-width: 1023px) {
+
+    .navbar-bgn {
+        padding: 1rem .75rem !important
     }
 
     /*instead of the hamburger button taking up all the space, just force it to
     live with the object on the left.*/
-    .navbar-brand{
-        right:0;
-        position:absolute;
-        z-index:1
+    .navbar-brand {
+        right: 0;
+        position: absolute;
+        z-index: 1
     }
 
     /*not perfect, but definitively better than before where the text would just
     appear below it...*/
-    #navbarBasicExample{
-        width:100%;
-        position:absolute
+    #navbarBasicExample {
+        width: 100%;
+        position: absolute
     }
 
     /*align arrows with hamburger button.*/
-    .navbar-link:not(.is-arrowless)::after{
+    .navbar-link:not(.is-arrowless)::after {
         margin-right: 3.15px
     }
+
     /*window size compatibility*/
-    .ddl{
-        display:inline-block;
-        margin-top:16px !important
+    .ddl {
+        display: inline-block;
+        margin-top: 16px !important
     }
-    .nav{
-        margin-bottom:16px !important
+
+    .nav {
+        margin-bottom: 16px !important
     }
-    .navbar-menu.is-active{
-        padding:0
+
+    .navbar-menu.is-active {
+        padding: 0
     }
-    .navbar-index{
-        padding-bottom:0.86rem;
-        padding-top:0.86rem;
-        margin-right:52px
+
+    .navbar-index {
+        padding-bottom: 0.86rem;
+        padding-top: 0.86rem;
+        margin-right: 52px
     }
 }
+
 /*white background box.*/
-.wbb, .ddl{
-    padding:0px 8px 0px 8px !important;
-    background-color:#ccc !important;
-    border:8px #ccc solid !important;
-    border-radius:12px !important;
-    white-space:nowrap !important
+.wbb, .ddl {
+    padding: 0px 8px 0px 8px !important;
+    background-color: #ccc !important;
+    border: 8px #ccc solid !important;
+    border-radius: 12px !important;
+    white-space: nowrap !important
 }
+
 /*prevent text from disappearing*/
-@media screen and (min-width: 1024px){
-    .navbar-dropdown .navbar-item{
-        white-space:unset!important;
+@media screen and (min-width: 1024px) {
+
+    .navbar-dropdown .navbar-item {
+        white-space: unset !important;
         /*        background-color: var(--main-color-primary) !important;*/
     }
 
-    .navbar-dropdown a.navbar-item{
-        padding-right: 16px!important
+    .navbar-dropdown a.navbar-item {
+        padding-right: 16px !important
     }
 
-    .navbar-end{
-        padding-right: 5px!important
+    .navbar-end {
+        padding-right: 5px !important
     }
 }
 
-.container{
+.container {
     background: var(--main-color-light);
-
 }
+
 .container button {
     margin-top: 30px;
 }
+
 /*
 Arrange invoice list tittle and add button
 #invoiceLitsTittle {
@@ -302,6 +320,7 @@ Arrange invoice list tittle and add button
 .field:not(:last-child) {
     margin: 0 6rem 0.75rem 6rem;
 }
+
 /*
 #btnInvoiceAdd {
     margin-left: 6rem;
@@ -322,7 +341,9 @@ Arrange invoice list tittle and add button
     background-color: #fff;
 }
 
-.tableStyles th, td {
+/*Apply padding only to tableStyles tables*/
+.tableStyles th,
+.tableStyles td {
     padding-right: 45px;
 }
 

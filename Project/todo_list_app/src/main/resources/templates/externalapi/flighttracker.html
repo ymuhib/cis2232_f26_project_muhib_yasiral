@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: head">
+    <title id="pageTitle">Flight Tracker</title>
+</head>
+
+<body>
+
+<style scoped="scoped">
+    input:not(.hidden) {
+        display: inline-block;
+        float: right
+    }
+
+    .cd {
+        color: #F00 !important;
+        font-weight: bold;
+        margin-bottom: -48px
+    }
+
+    label {
+        margin-right: 8px
+    }
+</style>
+
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+
+<div class="container has-text-centered flight-tracker">
+
+    <h2 class="title is-2">Flight Tracker</h2>
+
+    <p class="subtitle is-5">
+        Enter a flight number to retrieve flight information.
+    </p>
+
+    <form th:action="@{/flighttracker/submit}" method="post" class="wbb"
+          style="display:inline-block;text-align:left!important">
+
+        <label>Flight Number</label>
+
+        <input type="text"
+               th:field="${externalApiEntity.input}"
+               placeholder="Example: AC856"
+               required>
+
+        <br>
+
+        <button style="display:block;margin-top:24px!important"
+                class="centered">Submit</button>
+
+    </form>
+
+    <br>
+
+    <!--Display error message-->
+    <p class="error mt-4"
+       th:if="${messageError != null}"
+       th:text="${messageError}">
+    </p>
+
+    <!--Display flight information-->
+    <div th:if="${externalApiEntity.output != null and messageError == null}">
+
+        <!--General flight information-->
+        <h2 class="title is-3 mt-5">Flight Information</h2>
+
+        <table class="table is-bordered is-striped flight-table">
+
+            <tr>
+                <th>Flight Date</th>
+                <td th:text="${externalApiEntity.flightDate}"></td>
+            </tr>
+
+            <tr>
+                <th>Flight Status</th>
+                <td th:text="${externalApiEntity.flightStatus}"></td>
+            </tr>
+
+            <tr>
+                <th>Flight Number</th>
+                <td th:text="${externalApiEntity.flightNumber}"></td>
+            </tr>
+
+            <tr>
+                <th>Flight IATA</th>
+                <td th:text="${externalApiEntity.flightIata}"></td>
+            </tr>
+
+            <tr>
+                <th>Airline Name</th>
+                <td th:text="${externalApiEntity.airlineName}"></td>
+            </tr>
+
+            <tr>
+                <th>Airline IATA</th>
+                <td th:text="${externalApiEntity.airlineIata}"></td>
+            </tr>
+
+        </table>
+
+        <!--Departure information-->
+        <h2 class="title is-3 mt-5">Departure Information</h2>
+
+        <table class="table is-bordered is-striped flight-table">
+
+            <tr>
+                <th>Airport</th>
+                <td th:text="${externalApiEntity.departureAirport}"></td>
+            </tr>
+
+            <tr>
+                <th>Airport IATA</th>
+                <td th:text="${externalApiEntity.departureIata}"></td>
+            </tr>
+
+            <tr>
+                <th>Timezone</th>
+                <td th:text="${externalApiEntity.departureTimezone}"></td>
+            </tr>
+
+            <tr>
+                <th>Terminal</th>
+                <td th:text="${externalApiEntity.departureTerminal}"></td>
+            </tr>
+
+            <tr>
+                <th>Gate</th>
+                <td th:text="${externalApiEntity.departureGate}"></td>
+            </tr>
+
+            <tr>
+                <th>Delay (Minutes)</th>
+                <td th:text="${externalApiEntity.departureDelay}"></td>
+            </tr>
+
+            <tr>
+                <th>Scheduled Departure</th>
+                <td th:text="${externalApiEntity.departureScheduled}"></td>
+            </tr>
+
+            <tr>
+                <th>Estimated Departure</th>
+                <td th:text="${externalApiEntity.departureEstimated}"></td>
+            </tr>
+
+            <tr>
+                <th>Actual Departure</th>
+                <td th:text="${externalApiEntity.departureActual}"></td>
+            </tr>
+
+        </table>
+
+        <!--Arrival information-->
+        <h2 class="title is-3 mt-5">Arrival Information</h2>
+
+        <table class="table is-bordered is-striped flight-table">
+
+            <tr>
+                <th>Airport</th>
+                <td th:text="${externalApiEntity.arrivalAirport}"></td>
+            </tr>
+
+            <tr>
+                <th>Airport IATA</th>
+                <td th:text="${externalApiEntity.arrivalIata}"></td>
+            </tr>
+
+            <tr>
+                <th>Timezone</th>
+                <td th:text="${externalApiEntity.arrivalTimezone}"></td>
+            </tr>
+
+            <tr>
+                <th>Terminal</th>
+                <td th:text="${externalApiEntity.arrivalTerminal}"></td>
+            </tr>
+
+            <tr>
+                <th>Gate</th>
+                <td th:text="${externalApiEntity.arrivalGate}"></td>
+            </tr>
+
+            <tr>
+                <th>Delay (Minutes)</th>
+                <td th:text="${externalApiEntity.arrivalDelay}"></td>
+            </tr>
+
+            <tr>
+                <th>Scheduled Arrival</th>
+                <td th:text="${externalApiEntity.arrivalScheduled}"></td>
+            </tr>
+
+            <tr>
+                <th>Estimated Arrival</th>
+                <td th:text="${externalApiEntity.arrivalEstimated}"></td>
+            </tr>
+
+            <tr>
+                <th>Actual Arrival</th>
+                <td th:text="${externalApiEntity.arrivalActual}"></td>
+            </tr>
+
+            <tr>
+                <th>Baggage</th>
+                <td th:text="${externalApiEntity.arrivalBaggage}"></td>
+            </tr>
+
+        </table>
+
+        <!--Aircraft information-->
+        <h2 class="title is-3 mt-5">Aircraft Information</h2>
+
+        <table class="table is-bordered is-striped flight-table">
+
+            <tr>
+                <th>Aircraft Registration</th>
+                <td th:text="${externalApiEntity.aircraftRegistration}"></td>
+            </tr>
+
+            <tr>
+                <th>Aircraft ICAO24</th>
+                <td th:text="${externalApiEntity.aircraftIcao24}"></td>
+            </tr>
+
+        </table>
+
+        <p class="has-text-grey mt-5">
+            Flight information provided by Aviationstack API.
+        </p>
+
+        <br>
+
+    </div>
+
+</div>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+
+</body>
+</html>

@@ -54,8 +54,8 @@
       <list>
         <option value="com.intellij.jpb.JpaEntity" />
         <option value="Interface" />
-        <option value="HTML File" />
         <option value="Class" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
@@ -108,7 +108,7 @@
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/yasir/Documents/GitHub/cis2232_f26_project_muhib_yasiral/Project/todo_list_app",
+    "last_opened_file_path": "C:/Users/yasir/Documents/GitHub/cis2232_f26_project_muhib_yasiral/Project/todo_list_app/src/main/resources/static/images",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -117,7 +117,7 @@
     "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "preferences.intentionPowerPack",
+    "settings.editor.selected.configurable": "preferences.fileTypes",
     "vue.rearranger.settings.migration": "true"
   },
   "keyToStringList": {
@@ -134,11 +134,16 @@
     "com.intellij.ide.scratch.LRUPopupBuilder$1/": [
       "MariaDB",
       "MySQL"
+    ],
+    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
+      "Properties"
     ]
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\yasir\Documents\GitHub\cis2232_f26_project_muhib_yasiral\Project\todo_list_app\src\main\resources\static\images" />
+      <recent name="C:\Users\yasir\Documents\GitHub\cis2232_f26_project_muhib_yasiral\Project\todo_list_app\src\main\resources" />
       <recent name="C:\Bitbucket\cis2232_20252026_project_maclean_bj_squash\Project\squash_skills_tracker\src\main\resources\templates\report" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
@@ -146,7 +151,7 @@
       <recent name="C:\Bitbucket\cis2232_20252026_project_maclean_bj_squash\Project\squash_skills_tracker\src\main\java\ca" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Spring Boot.TheApplication">
     <configuration name="createDatabase1.sql" type="DatabaseScript" editBeforeRun="true" nameIsGenerated="true">
       <script-file value="$PROJECT_DIR$/src/main/resources/db/mysql/createDatabase1.sql" />
       <script-mode>FILE</script-mode>
@@ -273,6 +278,7 @@
       <workItem from="1795188301189" duration="14508000" />
       <workItem from="1795205359900" duration="1095000" />
       <workItem from="1796262388644" duration="21798000" />
+      <workItem from="1796678883291" duration="12601000" />
     </task>
     <servers />
   </component>
