@@ -356,3 +356,49 @@ Arrange invoice list tittle and add button
 .tableStyles td:last-child {
     padding-right: 10px;
 }
+/* Flight Tracker table styling */
+
+.flight-table {
+    width: 70%;
+    margin: 20px auto !important;
+    display: table !important;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background-color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.flight-table th {
+    width: 40%;
+    text-align: center;
+    padding: 12px !important;
+    border: 1px solid #ddd;
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.flight-table td {
+    width: 60%;
+    text-align: center;
+    padding: 12px !important;
+    border: 1px solid #ddd;
+    overflow-wrap: anywhere;
+}
+
+.flight-table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+/* Flight Tracker headings */
+
+.flight-tracker .title {
+    color: var(--main-color-dark) !important;
+}
+
+/* Flight Tracker mobile compatibility */
+
+@media (max-width: 768px) {
+    .flight-table {
+        width: 95%;
+    }
+}

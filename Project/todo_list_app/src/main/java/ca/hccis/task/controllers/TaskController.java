@@ -1,7 +1,7 @@
-
 package ca.hccis.task.controllers;
 
 import ca.hccis.task.bo.TaskBO;
+import ca.hccis.task.bo.TaskValidationBO;
 import ca.hccis.task.entity.TaskDto;
 import ca.hccis.task.jpa.entity.Task;
 import ca.hccis.task.repositories.TaskRepository;
@@ -46,6 +46,13 @@ public class TaskController {
 
     @RequestMapping("")
     public String home(Model model) {
+        //*****************************************
+        //Sprint 5 - Search tasks by task name
+        //*****************************************
+        for (Task current : _tr.findByTaskNameContaining("Assignment")) {
+            System.out.println(current);
+        }
+
         Iterable<Task> tasks = _tr.findAll();
         model.addAttribute("tasks", tasks);
         return "task/list";
@@ -103,6 +110,14 @@ public class TaskController {
 
         boolean valid = true;
 
+        //Sprint 5 business validation
+        ArrayList<String> validationErrors = TaskValidationBO.validate(task);
+
+        if (validationErrors.size() > 0) {
+            valid = false;
+        }
+
+
         if (!valid || bindingResult.hasErrors()) {
             System.out.println("--------------------------------------------");
             System.out.println("Validation error - Task");
@@ -114,6 +129,7 @@ public class TaskController {
             System.out.println("--------------------------------------------");
 
             model.addAttribute("task", task);
+            model.addAttribute("businessValidationErrorsEstimatedTime", validationErrors);
             return "task/add";
         }
 

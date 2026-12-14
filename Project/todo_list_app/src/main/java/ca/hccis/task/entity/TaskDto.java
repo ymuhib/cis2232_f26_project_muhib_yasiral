@@ -6,6 +6,13 @@ import ca.hccis.task.jpa.entity.Task;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Data transfer object used to manage multiple tasks
+ * for bulk editing.
+ *
+ * @author Yasir Al Muhib
+ */
+
 public class TaskDto {
 
     private List<Task> tasks;

@@ -12,6 +12,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
+/**
+ * Controller to administer secure REST services for tasks
+ * using OAuth authentication.
+ *
+ * @author Yasir Al Muhib
+ */
 @RestController
 @RequestMapping("/apisecure/v1")
 public class TestSecureRestController {
@@ -42,6 +48,7 @@ public class TestSecureRestController {
 
     /**
      * Retrieves all tasks using OAuth authentication.
+     *  @return Response containing all tasks
      */
     @GetMapping("/tasks")
     @PreAuthorize("@securityHelper.hasAllowedEmail(authentication.principal)")

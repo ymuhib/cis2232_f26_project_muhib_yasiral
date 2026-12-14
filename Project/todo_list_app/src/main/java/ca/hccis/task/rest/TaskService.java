@@ -81,6 +81,13 @@ public class TaskService {
                 .orElse(ResponseEntity.noContent().build());
     }
 
+    /**
+     * Creates a task and calculates its priority score.
+     *
+     * @param obj Task to be created
+     * @return Response containing the saved task or bad request
+     *         if an error occurs while saving
+     */
     @PostMapping
     public ResponseEntity<Task> create(
             @Valid @RequestBody Task obj) {
@@ -91,7 +98,15 @@ public class TaskService {
             obj.setId(null);
         }
 
-        Task saved = repo.save(obj);
+        Task saved = null;
+        try {
+            saved = repo.save(obj);
+        } catch (Exception e) {
+
+            return ResponseEntity
+                    .badRequest()
+                    .build();
+        }
 
         return ResponseEntity.ok(saved);
     }

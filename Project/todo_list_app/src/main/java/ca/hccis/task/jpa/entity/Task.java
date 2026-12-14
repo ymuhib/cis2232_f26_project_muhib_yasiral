@@ -158,4 +158,20 @@ public class Task {
     public void setPriorityScore(Integer priorityScore) {
         this.priorityScore = priorityScore;
     }
+
+    @Override
+    public String toString() {
+        return "Task{" +
+                "id=" + id +
+                ", taskName='" + taskName + '\'' +
+                ", description='" + description + '\'' +
+                ", dueDate='" + dueDate + '\'' +
+                ", estimatedTime=" + estimatedTime +
+                ", status='" + status + '\'' +
+                ", notes='" + notes + '\'' +
+                ", category='" + category + '\'' +
+                ", priority='" + priority + '\'' +
+                ", priorityScore=" + priorityScore +
+                '}';
+    }
 }

@@ -2,6 +2,12 @@ package ca.hccis.task.graphql;
 
 import ca.hccis.task.jpa.entity.Task;
 
+/**
+ * Class to hold task input data for GraphQL mutations.
+ *
+ * @author Yasir Al Muhib
+ */
+
 public class TaskInput {
 
     public String taskName;

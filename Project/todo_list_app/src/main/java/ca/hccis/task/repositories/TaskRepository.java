@@ -11,4 +11,6 @@ public interface TaskRepository extends CrudRepository<Task, Integer> {
     List<Task> findByCategoryContainingIgnoreCase(String category);
 
     List<Task> findByPriorityContainingIgnoreCase(String priority);
+
+    List<Task> findByTaskNameContaining(String taskName);
 }

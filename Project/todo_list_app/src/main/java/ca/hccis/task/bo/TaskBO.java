@@ -1,6 +1,11 @@
 package ca.hccis.task.bo;
 
 import ca.hccis.task.jpa.entity.Task;
+/**
+ * Class to hold business logic for task calculations.
+ *
+ * @author Yasir Al Muhib
+ */
 
     public class TaskBO {
 

@@ -77,6 +77,11 @@
        th:if="${#fields.hasErrors('estimatedTime')}"
        th:errors="*{estimatedTime}"></p>
 
+    <!-- Show any business validation issues -->
+    <ul th:each="businessValidationError : ${businessValidationErrorsEstimatedTime}">
+      <li class="cd" th:text="${businessValidationError}"></li>
+    </ul>
+
     <!-- Status -->
     <p>
       <label for="status">Status:</label>
